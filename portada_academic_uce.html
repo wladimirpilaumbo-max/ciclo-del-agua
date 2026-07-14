@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portada Académica - UCE</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background-color: #ffffff;
+            height: 297mm;
+            width: 210mm;
+            position: relative;
+        }
+        
+        /* Bordes externos e internos de la página */
+        .page-border-outer {
+            position: absolute;
+            top: 10mm;
+            left: 10mm;
+            right: 10mm;
+            bottom: 10mm;
+            border: 1px solid #333333;
+            padding: 2px;
+        }
+        
+        .page-border-inner {
+            height: 100%;
+            width: 100%;
+            border: 2px solid #003366; /* Azul marino */
+            position: relative;
+            padding: 3px;
+        }
+        
+        .page-border-red {
+            height: 100%;
+            width: 100%;
+            border: 1px solid #cc0000; /* Rojo */
+            padding: 20mm 15mm;
+            position: relative;
+        }
+
+        /* Encabezado */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5mm;
+        }
+        
+        .header-logo {
+            width: 18%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .header-text {
+            width: 64%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px double #003366;
+            display: inline-block;
+            position: relative;
+            background: #f7f7f7;
+        }
+        
+        .logo-placeholder::after {
+            content: "LOGO";
+            font-size: 8pt;
+            color: #666;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+        }
+
+        .university-title {
+            font-size: 15pt;
+            font-weight: bold;
+            color: #003366;
+            margin: 0 0 3px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .faculty-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #333333;
+            margin: 0 0 5px 0;
+        }
+        
+        .career-title {
+            font-size: 9.5pt;
+            color: #555555;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* Líneas divisoras superiores */
+        .divider-lines {
+            width: 100%;
+            height: 6px;
+            position: relative;
+            margin-top: 5mm;
+            margin-bottom: 25mm;
+        }
+        
+        .line-blue-top {
+            width: 100%;
+            height: 3px;
+            background-color: #003366;
+            margin-bottom: 1px;
+        }
+        
+        .line-red-top {
+            width: 100%;
+            height: 1.5px;
+            background-color: #cc0000;
+        }
+
+        /* Líneas laterales decorativas (Izquierda) */
+        .side-lines {
+            position: absolute;
+            left: 20mm;
+            top: 75mm;
+            bottom: 60mm;
+            width: 10px;
+        }
+        
+        .side-line-blue-1 {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #003366;
+        }
+        
+        .side-line-red {
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            width: 1.5px;
+            background-color: #cc0000;
+        }
+        
+        .side-line-blue-2 {
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #003366;
+        }
+
+        /* Contenido Principal */
+        .main-content {
+            margin-left: 20mm; /* Espacio para las líneas de la izquierda */
+            text-align: center;
+        }
+
+        .report-title {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 2mm;
+            letter-spacing: 1px;
+        }
+
+        .report-subtitle {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #cc0000;
+            margin-bottom: 15mm;
+            text-transform: uppercase;
+        }
+
+        /* Bloques de Información */
+        .info-block {
+            margin-bottom: 6mm;
+        }
+
+        .info-label {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #003366;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 11.5pt;
+            color: #222222;
+            margin: 0 auto;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        
+        .student-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .student-list li {
+            margin-bottom: 2px;
+        }
+
+        /* Pie de página dentro del borde */
+        .footer-section {
+            position: absolute;
+            bottom: 15mm;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+        
+        .footer-divider {
+            width: 85%;
+            border: 0;
+            border-top: 1px solid #dddddd;
+            margin: 0 auto 5mm auto;
+        }
+
+        .footer-text {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #003366;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-border-outer">
+        <div class="page-border-inner">
+            <div class="page-border-red">
+                
+                <!-- Encabezado con estructura de tabla para alineación perfecta -->
+                <table class="header-table">
+                    <tr>
+                        <td class="header-logo">
+                            <!-- SVG representando el escudo de la UCE de forma limpia -->
+                            <svg width="70" height="70" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#003366" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="41" fill="none" stroke="#cc0000" stroke-width="1"/>
+                                <path d="M 30 40 L 50 25 L 70 40 L 70 70 L 50 85 L 30 70 Z" fill="#f4f4f4" stroke="#003366" stroke-width="1.5"/>
+                                <text x="50" y="55" font-family="Arial" font-size="10" font-weight="bold" fill="#003366" text-anchor="middle">UCE</text>
+                            </svg>
+                        </td>
+                        <td class="header-text">
+                            <h1 class="university-title">Universidad Central del Ecuador</h1>
+                            <h2 class="faculty-title">Facultad de Filosofía, Letras y Ciencias de la Educación</h2>
+                            <p class="career-title">Pedagogía de las Ciencias Experimentales en Pedagogía de la Informática</p>
+                        </td>
+                        <td class="header-logo">
+                            <!-- SVG representando el escudo de la Facultad -->
+                            <svg width="70" height="70" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#cc0000" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="41" fill="none" stroke="#003366" stroke-width="1"/>
+                                <path d="M 35 35 L 65 35 L 65 65 L 35 65 Z" fill="#f4f4f4" stroke="#cc0000" stroke-width="1.5"/>
+                                <text x="50" y="54" font-family="Arial" font-size="20" font-weight="bold" fill="#cc0000" text-anchor="middle">F</text>
+                            </svg>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Líneas divisoras del encabezado -->
+                <div class="divider-lines">
+                    <div class="line-blue-top"></div>
+                    <div class="line-red-top"></div>
+                </div>
+
+                <!-- Líneas decorativas laterales izquierdas -->
+                <div class="side-lines">
+                    <div class="side-line-blue-1"></div>
+                    <div class="side-line-red"></div>
+                    <div class="side-line-blue-2"></div>
+                </div>
+
+                <!-- Contenido Principal de la Portada -->
+                <div class="main-content">
+                    
+                    <div class="report-title">PORTADA ACADÉMICA</div>
+                    <div class="report-subtitle">Trabajo de Investigación</div>
+
+                    <!-- Asignatura -->
+                    <div class="info-block">
+                        <div class="info-label">Asignatura</div>
+                        <div class="info-value" style="font-weight: bold;">PLANEACION CURRICULAR</div>
+                    </div>
+
+                    <!-- Docente -->
+                    <div class="info-block">
+                        <div class="info-label">Docente</div>
+                        <div class="info-value">PhD. JAMES TARAMUEL</div>
+                    </div>
+
+                    <!-- Estudiantes -->
+                    <div class="info-block">
+                        <div class="info-label">Estudiante(s)</div>
+                        <div class="info-value">
+                            <ul class="student-list">
+                                <li>LUIS PILALUMBO</li>
+                                <li>ESTALIN PERUGACHI</li>
+                                <li>DAYSI LIQUINCHANO</li>
+                                <li>JEFERSON DUCHI</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Paralelo -->
+                    <div class="info-block">
+                        <div class="info-label">Paralelo</div>
+                        <div class="info-value">4 A</div>
+                    </div>
+
+                    <!-- Período Académico -->
+                    <div class="info-block">
+                        <div class="info-label">Período Académico</div>
+                        <div class="info-value">2026 - 2026</div>
+                    </div>
+
+                    <!-- Carrera -->
+                    <div class="info-block">
+                        <div class="info-label">Carrera</div>
+                        <div class="info-value">Pedagogía de las Ciencias Experimentales de la Informática</div>
+                    </div>
+
+                </div>
+
+                <!-- Sección de Pie de Página -->
+                <div class="footer-section">
+                    <hr class="footer-divider">
+                    <div class="footer-text">
+                        Quito - Ecuador<br>
+                        2026
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
